@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Pembayaran - Scan & Go</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --blue: #1450B8; --blue-dark: #10326D; --soft: #EBF2FC; --card: #F0F5FD; --muted: #5F7194; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; }
+    body { background: #E5E7EB; display: flex; justify-content: center; align-items: center; min-height: 100dvh; }
+    .phone { width: 100%; max-width: 410px; height: 100dvh; max-height: 860px; background: #FFF; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.2); }
+    @media (min-width: 450px) { .phone { border-radius: 38px; border: 8px solid #1E242B; height: 92dvh; } }
+    .status { height: 28px; padding: 6px 22px 0; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .header { height: 52px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; }
+    .title { font-size: 18px; font-weight: 800; color: var(--blue-dark); }
+    .back { color: var(--blue-dark); text-decoration: none; display: flex; padding: 6px; }
+    .scroll { flex: 1; overflow-y: auto; padding: 8px 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .order { background: var(--soft); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
+    .opt { border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .opt.sel { border-color: var(--blue); background: #F4F8FF; }
+    .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #94A3B8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .opt.sel .radio { border-color: var(--blue-dark); }
+    .opt.sel .radio::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--blue-dark); }
+    .promo { background: #FBBF24; color: #102A5C; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
+    .summary { background: var(--card); border-radius: 14px; padding: 14px 16px; }
+    .srow { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--blue-dark); margin-bottom: 6px; }
+    .div { height: 1px; background: #D5E2F5; margin: 8px 0; }
+    .btn-blue { width: 100%; height: 48px; background: linear-gradient(180deg, #1B60CE, #1147A8); color: #FFF; border: none; border-radius: 12px; font-size: 14.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="status"><span>9:41</span><span>▲▲▲ WiFi 🔋</span></div>
+    <div class="header">
+      <a class="back" href="cart.html">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </a>
+      <div class="title">Pembayaran</div>
+      <span style="width:24px;"></span>
+    </div>
+    <div class="scroll">
+      <div class="order">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <svg width="26" height="26" fill="none" stroke="#1450B8" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <div>
+            <div style="font-size:13px; font-weight:800; color:var(--blue-dark);">Order #SG20261201</div>
+            <div style="font-size:11px; color:var(--muted);" id="desc">3 Produk • 1 Item</div>
+          </div>
+        </div>
+        <div style="font-size:14px; font-weight:800; color:var(--blue-dark);" id="oTot">Rp 22.500</div>
+      </div>
+
+      <div style="font-size:13.5px; font-weight:800; color:var(--blue-dark);">Metode Pembayaran</div>
+      <div class="opt sel" onclick="pick(this, 'E-Wallet (OVO)')">
+        <div class="radio"></div>
+        <svg width="22" height="22" fill="#1450B8" viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8z"/></svg>
+        <div style="flex:1;"><div style="font-size:13px; font-weight:800; color:var(--blue-dark);">E-Wallet</div><div style="font-size:10.5px; color:var(--muted);">GoPay, OVO, DANA, dll.</div></div>
+        <span class="promo">Promo</span><span style="color:var(--blue-dark); font-weight:700;">›</span>
+      </div>
+      <div class="opt" onclick="pick(this, 'Kartu Debit / Kredit')">
+        <div class="radio"></div>
+        <svg width="22" height="22" fill="#1450B8" viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+        <div style="flex:1;"><div style="font-size:13px; font-weight:800; color:var(--blue-dark);">Kartu Debit / Kredit</div><div style="font-size:10.5px; color:var(--muted);">Visa, Mastercard, dll.</div></div>
+        <span style="color:var(--blue-dark); font-weight:700;">›</span>
+      </div>
+      <div class="opt" onclick="pick(this, 'Transfer Bank (BCA)')">
+        <div class="radio"></div>
+        <svg width="22" height="22" fill="#1450B8" viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>
+        <div style="flex:1;"><div style="font-size:13px; font-weight:800; color:var(--blue-dark);">Transfer Bank</div><div style="font-size:10.5px; color:var(--muted);">BCA, BNI, Mandiri, dll.</div></div>
+        <span style="color:var(--blue-dark); font-weight:700;">›</span>
+      </div>
+      <div class="opt" onclick="pick(this, 'QRIS')">
+        <div class="radio"></div>
+        <svg width="22" height="22" fill="none" stroke="#1450B8" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/></svg>
+        <div style="flex:1;"><div style="font-size:13px; font-weight:800; color:var(--blue-dark);">QRIS</div><div style="font-size:10.5px; color:var(--muted);">Scan QR Code</div></div>
+        <span style="color:var(--blue-dark); font-weight:700;">›</span>
+      </div>
+
+      <div class="summary">
+        <div style="font-size:13px; font-weight:800; color:var(--blue-dark); margin-bottom:8px;">Ringkasan Pembayaran</div>
+        <div class="srow"><span>Total Belanja</span><span id="sub" style="font-weight:700;">Rp 0</span></div>
+        <div class="srow"><span>Biaya Layanan</span><span style="font-weight:700;">Rp 0</span></div>
+        <div class="div"></div>
+        <div class="srow" style="font-size:14.5px; font-weight:800; margin:0;"><span>Total Pembayaran</span><span id="tot">Rp 0</span></div>
+      </div>
+      <button class="btn-blue" onclick="pay()">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Bayar Sekarang ›
+      </button>
+    </div>
+  </div>
+  <script>
+    const cart = (JSON.parse(localStorage.getItem('umj_cart')) || []).filter(i => i.checked);
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+    let method = 'E-Wallet (OVO)';
+    document.getElementById('desc').textContent = `${count} Produk • ${cart.length} Item`;
+    document.getElementById('oTot').textContent = rp(total);
+    document.getElementById('sub').textContent = rp(total);
+    document.getElementById('tot').textContent = rp(total);
+    function pick(el, m) { document.querySelectorAll('.opt').forEach(o => o.classList.remove('sel')); el.classList.add('sel'); method = m; }
+    function pay() {
+      const trx = { id: 'SG20261201' + Math.floor(100 + Math.random()*899), date: '01 Des 2026, 09:41', total, method, items: cart };
+      const hist = JSON.parse(localStorage.getItem('umj_history')) || [];
+      hist.unshift(trx);
+      localStorage.setItem('umj_history', JSON.stringify(hist));
+      localStorage.setItem('umj_last_trx', JSON.stringify(trx));
+      location.href = 'receipt.html';
+    }
+  </script>
+</body>
+</html>
